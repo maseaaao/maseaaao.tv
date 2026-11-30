@@ -10,8 +10,6 @@
         "local/compile-streamerbot.ts",
         // Helper for manual OBS provider CSS deployment, not a test fixture.
         "local/obs-provider-css.ts",
-        // Builds a standalone styled DonationAlerts page for hosts without custom CSS.
-        "local/build-donors-html.ts",
         "artwork/generate-qr-with-logo.ts"
       ]
     },
