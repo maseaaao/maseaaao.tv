@@ -771,7 +771,7 @@ button:focus-visible,
     border-color var(--motion-feedback) var(--motion-ease-state),
     transform var(--motion-enter) var(--motion-ease-spring);
 }
-/* Двойная кнопка эфира: подпись одна, платформы — по краям формы. */
+/* Кнопка эфира Twitch. */
 .watch {
   display: flex;
   flex: 1 1 346px;
@@ -780,8 +780,7 @@ button:focus-visible,
   background: var(--color-surface);
   border-radius: 12px;
 }
-.watch__main,
-.watch__alt {
+.watch__main {
   display: flex;
   gap: 12px;
   align-items: center;
@@ -801,12 +800,7 @@ button:focus-visible,
 .watch__main {
   flex: 1;
   padding: 0 26px;
-  border-radius: 12px 0 0 12px;
-}
-.watch__alt {
-  padding: 0 22px;
-  border-radius: 0 12px 12px 0;
-  box-shadow: inset 1px 0 0 var(--color-border);
+  border-radius: 12px;
 }
 .watch__label {
   white-space: nowrap;
@@ -826,8 +820,7 @@ button:focus-visible,
   outline-color: var(--color-surface);
 }
 .cta:active,
-.watch__main:active,
-.watch__alt:active {
+.watch__main:active {
   color: var(--color-action-text);
   background: var(--color-action-surface);
   border-color: var(--color-action-surface);
@@ -852,14 +845,12 @@ button:focus-visible,
     transform: translateY(1px) scale(var(--motion-press-scale));
     transition-duration: var(--motion-press);
   }
-  .watch__main:active,
-  .watch__alt:active {
+  .watch__main:active {
     transform: translateY(1px) scale(var(--motion-press-scale));
   }
 }
 @media (hover: hover) {
   .cta--ghost:hover,
-  .watch__alt:hover,
   .watch__main:hover {
     color: var(--color-action-text);
     background: var(--color-action-surface);
@@ -1019,17 +1010,13 @@ button:focus-visible,
     min-height: 64px;
     font-size: 17px;
   }
-  .watch__main,
-  .watch__alt {
+  .watch__main {
     min-height: 64px;
     font-size: 16px;
   }
   .watch__main {
     gap: 8px;
     padding: 0 14px;
-  }
-  .watch__alt {
-    padding: 0 16px;
   }
   .watch__icon {
     width: 20px;
@@ -1075,8 +1062,7 @@ button:focus-visible,
 @media (forced-colors: active) {
   .cta,
   .index-row,
-  .watch__main,
-  .watch__alt {
+  .watch__main {
     border: 1px solid ButtonText;
   }
 }
