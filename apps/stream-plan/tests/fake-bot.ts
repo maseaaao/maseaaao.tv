@@ -11,6 +11,7 @@ interface Reply {
     args: { requestId?: string; state?: State; code?: string; revision?: number };
   }[];
   id: string;
+  obs: { sceneUuid: string; sceneItemId: number; sourceName: string; enabled: boolean }[];
   ok: boolean;
 }
 
@@ -208,6 +209,9 @@ export function fakeBot(harness: string, document: string, port = 0, password?: 
       if (runner.exitCode === null) {
         await new Promise<void>((resolve) => runner.once('exit', () => resolve()));
       }
+    },
+    togglePanel() {
+      return apply({ command: 'togglePanel' });
     },
   };
 }

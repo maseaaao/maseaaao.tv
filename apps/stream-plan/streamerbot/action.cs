@@ -26,6 +26,23 @@ public class CPHInline
         lock (Gate)
         {
             JObject reply = new JObject { ["apiVersion"] = 1, ["requestId"] = requestId, ["command"] = command };
+            if (command == "togglePanel")
+            {
+                try
+                {
+                    TogglePanel();
+                    reply["ok"] = true;
+                }
+                catch (Exception error)
+                {
+                    reply["ok"] = false;
+                    reply["code"] = "obs";
+                    reply["message"] = error.Message;
+                    CPH.LogWarn("STREAM PLAN | API: " + error.Message);
+                }
+                if (requestId != null) CPH.TriggerCodeEvent(Event, reply.ToString(Formatting.None));
+                return (bool)reply["ok"];
+            }
             try
             {
                 var now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -63,6 +80,56 @@ public class CPHInline
             if (requestId != null) CPH.TriggerCodeEvent(Event, reply.ToString(Formatting.None));
             return (bool)reply["ok"];
         }
+    }
+
+    /// <summary>Hide/show both panel sources by scene item UUID, independent of the canvas.</summary>
+    private void TogglePanel()
+    {
+        var targets = new List<Tuple<string, long>>();
+        JObject canvasReply = Obs("GetCanvasList", new JObject());
+        foreach (JToken canvas in (JArray)canvasReply["canvases"])
+        {
+            var sceneRequest = new JObject { ["canvasUuid"] = canvas["canvasUuid"] };
+            foreach (JToken scene in (JArray)Obs("GetSceneList", sceneRequest)["scenes"])
+            {
+                var itemsRequest = new JObject { ["sceneUuid"] = scene["sceneUuid"] };
+                foreach (JToken item in (JArray)Obs("GetSceneItemList", itemsRequest)["sceneItems"])
+                {
+                    string name = (string)item["sourceName"];
+                    if (name == "ПЛАН ЭФИРА" || name == "ПЛАН ЭФИРА [V]")
+                        targets.Add(Tuple.Create((string)scene["sceneUuid"], (long)item["sceneItemId"]));
+                }
+            }
+        }
+        if (targets.Count == 0)
+            throw new InvalidOperationException("В OBS не найдены источники «ПЛАН ЭФИРА» и «ПЛАН ЭФИРА [V]».");
+        bool visible = false;
+        foreach (var target in targets)
+        {
+            var state = Obs("GetSceneItemEnabled", new JObject {
+                ["sceneUuid"] = target.Item1, ["sceneItemId"] = target.Item2
+            });
+            visible = visible || (bool)state["sceneItemEnabled"];
+        }
+        foreach (var target in targets)
+        {
+            Obs("SetSceneItemEnabled", new JObject {
+                ["sceneUuid"] = target.Item1, ["sceneItemId"] = target.Item2,
+                ["sceneItemEnabled"] = !visible
+            });
+        }
+    }
+
+    private JObject Obs(string requestType, JObject requestData)
+    {
+        string response = CPH.ObsSendRaw(requestType, requestData.ToString(Formatting.None), 0);
+        if (string.IsNullOrWhiteSpace(response))
+            throw new InvalidOperationException("OBS не вернул ответ на " + requestType + ".");
+        var parsed = JObject.Parse(response);
+        var result = parsed["d"] as JObject ?? parsed;
+        if ((bool?)result["requestStatus"]?["result"] == false)
+            throw new InvalidOperationException("OBS отклонил " + requestType + ".");
+        return result["responseData"] as JObject ?? result;
     }
 }
 

@@ -44,6 +44,21 @@ const harnessBuild = spawnSync(
 assert.equal(harnessBuild.status, 0);
 const harness = join(temporary, 'PlanActionHarness.dll');
 let bot = fakeBot(harness, documentPath, 0, testPassword);
+{
+  const hidden = await bot.togglePanel();
+  assert.equal(hidden.ok, true);
+  assert.deepEqual(
+    hidden.obs.map((item) => item.enabled),
+    [false, false],
+  );
+  const shown = await bot.togglePanel();
+  assert.equal(shown.ok, true);
+  assert.deepEqual(
+    shown.obs.map((item) => item.enabled),
+    [true, true],
+  );
+  console.log('OBS: togglePanel hides and restores both canvases.');
+}
 const reserved = serve({ fetch: () => new Response(), hostname: '127.0.0.1', port: 0 });
 const { port } = reserved;
 await reserved.stop();
@@ -281,8 +296,11 @@ async function addItem(
   if (options.goal !== undefined) {
     await form.getByLabel('Цель (необязательно)').fill(options.goal);
   }
-  if (options.checkable) {
+  if (options.checkable === true) {
     await form.getByLabel('Отмечать выполнение').check();
+  }
+  if (options.checkable === false) {
+    await form.getByLabel('Отмечать выполнение').uncheck();
   }
   if (options.done) {
     await form.getByLabel('Выполнено вручную').check();
@@ -381,7 +399,7 @@ async function run(chrome: Browser) {
   await Promise.all(views.map(collapsed));
   await addItem(phone, 'Разминка', { checkable: true, done: true });
   await addItem(phone, progress, { checkable: true, goal: '5', value: '2' });
-  await addItem(phone, 'Победы', { value: '0' });
+  await addItem(phone, 'Победы', { checkable: false, value: '0' });
   await addItem(phone, secret, { invisible: true });
   await Promise.all([counters(views, '2 / 5'), counters(views, '0')]);
   assert.equal(await compact.locator('.plan-row').count(), 3);
@@ -394,6 +412,11 @@ async function run(chrome: Browser) {
   const item = plan?.items.find((entry) => entry.text === progress);
   const warmup = plan?.items[0];
   assert(plan && item && warmup);
+  const futurePlan = live.plans.find((entry) => entry.title === future);
+  assert.equal(
+    futurePlan?.items.find((entry) => entry.text === 'Неактивная строка')?.checkable,
+    true,
+  );
   await phone.getByLabel('Редактируемый список').selectOption(plan.id);
   await compactDock(phone);
   const initialSettings = { ...live.settings, showSummary: true, showTitle: true };

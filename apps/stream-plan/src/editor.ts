@@ -329,7 +329,8 @@ function createPlanEditor(
   input.classList.add('field-input__control');
   input.placeholder = 'Новый пункт…';
   const addButton = button('Добавить пункт', undefined, true);
-  const empty = { checkable: false, done: false, goal: null, text: '', value: null, visible: true };
+  // New rows are tasks by default; counter-only rows can opt out in the item form.
+  const empty = { checkable: true, done: false, goal: null, text: '', value: null, visible: true };
   add.append(input, addButton);
   const addFeedback = feedbackBox();
   add.append(addFeedback);
