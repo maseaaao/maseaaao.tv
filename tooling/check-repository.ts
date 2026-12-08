@@ -37,7 +37,12 @@ function files(dir: string): string[] {
     return entry.isDirectory() ? files(resolve(dir, entry.name)) : [resolve(dir, entry.name)];
   });
 }
-for (const app of ['apps/website/src', 'apps/stream-info/src', 'apps/obs-widgets/src']) {
+for (const app of [
+  'apps/website/src',
+  'apps/stream-info/src',
+  'apps/stream-plan/src',
+  'apps/obs-widgets/src',
+]) {
   for (const file of files(resolve(root, app)).filter((fileLocal) =>
     DOT_HTML_CSS_TS_RE.test(fileLocal),
   )) {

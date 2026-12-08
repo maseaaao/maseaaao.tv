@@ -193,6 +193,17 @@ const definitions: ProjectDefinition[] = [
     port: 5182,
   },
   {
+    guestPages: () => [
+      { height: null, label: 'Админка', path: '/admin.html?demo=1', width: null },
+      { height: 420, label: 'Виджет OBS', path: '/overlay.html?demo=1', width: 520 },
+    ],
+    id: 'stream-plan',
+    importConfig: () => importDefaultConfig('stream-plan'),
+    label: 'План эфира',
+    pageOnly: true,
+    port: 5187,
+  },
+  {
     demo: true,
     id: 'tuna',
     importConfig: () => importDefaultConfig('tuna-widget'),

@@ -49,6 +49,7 @@ const sources = {
     'apps/stream-info/streamerbot/category-search-service.cs',
     'apps/stream-info/streamerbot/category-search-policy.cs',
   ],
+  StreamPlan: ['apps/stream-plan/streamerbot/action.cs'],
   VodLifecycle: ['integrations/streamerbot/vod/VodLifecycle.cs'],
 };
 const escapeXml = (text: string) =>

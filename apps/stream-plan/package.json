@@ -1,0 +1,24 @@
+{
+  "name": "@maseaaao/stream-plan",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "check": "tsc -p tsconfig.json",
+    "test": "bun test",
+    "test:zip": "bun scripts/test-zip.ts",
+    "verify-import": "bun scripts/verify-import.ts"
+  },
+  "dependencies": {
+    "@maseaaao/design": "workspace:*",
+    "@maseaaao/ui": "workspace:*",
+    "@streamerbot/client": "catalog:"
+  },
+  "devDependencies": {
+    "@types/bun": "catalog:",
+    "playwright-core": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

@@ -19,6 +19,33 @@
       "looseFiles": ["change-info-streamer-bot.ru.html"]
     },
     {
+      "id": "stream-plan",
+      "path": "apps/stream-plan",
+      "files": [
+        {
+          "source": "dist/stream-plan/stream-plan.exe",
+          "target": "stream-plan.exe"
+        },
+        {
+          "source": "dist/stream-plan/streamerbot-import.txt",
+          "target": "streamerbot-import.txt"
+        },
+        { "source": "dist/stream-plan/action.cs", "target": "action.cs" },
+        { "source": "dist/stream-plan/README.md", "target": "README.md" },
+        { "source": "dist/stream-plan/web", "target": "web" },
+        {
+          "source": "dist/stream-plan/relink/gateway.js",
+          "target": "relink/gateway.js"
+        },
+        { "source": "dist/stream-plan/licenses", "target": "licenses" }
+      ],
+      "build": "bun run build:stream-plan",
+      "browser": false,
+      "dotnet": false,
+      "activation": "Run the local gateway. Import STREAM PLAN | API manually.",
+      "requires": {}
+    },
+    {
       "id": "tuna-widget",
       "path": "apps/tuna-widget",
       "files": [

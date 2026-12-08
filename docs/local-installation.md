@@ -5,9 +5,15 @@
 
 ## OBS
 
-Соберите нужный продукт из корня: `bun run build:stream-info`, `bun run build:tuna`
-или `bun run build:widgets`. Результаты — в корневом `dist/<продукт>/`.
+Соберите нужный продукт из корня: `bun run build:stream-info`, `bun run build:stream-plan`,
+`bun run build:tuna` или `bun run build:widgets`. Результаты — в корневом `dist/<продукт>/`.
 Изображения экспортируются отдельно: [artwork](../artwork/README.md).
+
+Для «Плана эфира» запустите `dist/stream-plan/stream-plan.exe` (он работает в фоне),
+импортируйте `dist/stream-plan/streamerbot-import.txt` в Streamer.bot и добавьте
+`http://127.0.0.1:17685/overlay` как Browser Source. Админка —
+`http://127.0.0.1:17685/admin`; по LAN она открывается без ключа, ограничение
+и запуск описаны в [README продукта](../apps/stream-plan/README.md).
 
 Подключите HTML/изображения через OBS, сохраняя ID, размеры, положение и URL-параметры;
 после замены файлов перезагрузите док или браузерный источник.

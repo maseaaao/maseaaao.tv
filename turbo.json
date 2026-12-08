@@ -54,6 +54,15 @@
         "$TURBO_ROOT$/dist/.cache/stream-info/**"
       ]
     },
+    "@maseaaao/stream-plan#build": {
+      "inputs": [
+        "$TURBO_ROOT$/apps/stream-plan/**",
+        "$TURBO_ROOT$/packages/design/**",
+        "$TURBO_ROOT$/packages/ui/**",
+        "!$TURBO_ROOT$/**/{node_modules,.git,.turbo,.runtime,.build-cache,bin,obj,__pycache__,.playwright-cli}/**"
+      ],
+      "outputs": ["$TURBO_ROOT$/dist/stream-plan/**"]
+    },
     "@maseaaao/tuna-widget#build": {
       "inputs": [
         "$TURBO_ROOT$/apps/tuna-widget/**",

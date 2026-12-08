@@ -1,0 +1,5 @@
+{
+  "extends": "../stream-info/tsconfig.json",
+  "compilerOptions": { "types": ["bun", "vite/client"] },
+  "include": ["src", "gateway", "scripts", "tests", "vite.config.ts"]
+}

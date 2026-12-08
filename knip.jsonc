@@ -36,6 +36,10 @@
       // Used by src/styles.css.
       "ignoreDependencies": ["@maseaaao/design"]
     },
+    "apps/stream-plan": {
+      "entry": ["gateway/main.ts", "src/admin.ts", "src/overlay.ts"],
+      "ignoreDependencies": ["@maseaaao/ui"]
+    },
     "apps/website": {
       // Used by src/assets/design.css.
       "ignoreDependencies": ["@maseaaao/ui"]

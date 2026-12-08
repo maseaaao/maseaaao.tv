@@ -64,6 +64,21 @@
         "vite-plugin-singlefile": "catalog:",
       },
     },
+    "apps/stream-plan": {
+      "name": "@maseaaao/stream-plan",
+      "version": "2.0.0",
+      "dependencies": {
+        "@maseaaao/design": "workspace:*",
+        "@maseaaao/ui": "workspace:*",
+        "@streamerbot/client": "catalog:",
+      },
+      "devDependencies": {
+        "@types/bun": "catalog:",
+        "playwright-core": "catalog:",
+        "typescript": "catalog:",
+        "vite": "catalog:",
+      },
+    },
     "apps/tuna-widget": {
       "name": "@maseaaao/tuna-widget",
       "version": "1.1.0",
@@ -413,6 +428,8 @@
     "@maseaaao/dev-launcher": ["@maseaaao/dev-launcher@workspace:apps/dev-launcher"],
 
     "@maseaaao/obs-widgets": ["@maseaaao/obs-widgets@workspace:apps/obs-widgets"],
+
+    "@maseaaao/stream-plan": ["@maseaaao/stream-plan@workspace:apps/stream-plan"],
 
     "@maseaaao/tooling": ["@maseaaao/tooling@workspace:tooling"],
 

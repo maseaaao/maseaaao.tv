@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>План эфира · maseaaao.tv</title>
+    <link href="./admin.css" rel="stylesheet">
+    <script src="./admin.ts" type="module"></script>
+  </head>
+  <body>
+    <main class="desk">
+      <header class="desk-header">
+        <h1>План эфира</h1>
+        <p class="connection" role="status">
+          <span aria-hidden="true" id="connection-dot"></span
+          ><span id="connection">Подключение…</span>
+        </p>
+      </header>
+      <div class="feedback surface" hidden id="notice"></div>
+      <div hidden id="editor">
+        <div class="toolbar">
+          <div class="plan-select">
+            <select
+              aria-label="Редактируемый список"
+              class="field-input__control"
+              id="plans"
+            ></select>
+            <button class="app-button app-button--primary" id="activate" type="button">
+              В эфир
+            </button>
+            <button
+              aria-controls="manage-panel"
+              aria-expanded="false"
+              aria-label="Управление списками"
+              class="app-button square"
+              id="manage-toggle"
+              title="Управление списками"
+              type="button"
+            >
+              ⋯
+            </button>
+          </div>
+          <div class="toolbar-meta">
+            <p id="active"></p>
+            <div class="toolbar-actions">
+              <button
+                aria-controls="preview-panel"
+                aria-expanded="false"
+                class="app-button"
+                id="preview-toggle"
+                type="button"
+              >
+                Кадр
+              </button>
+              <button
+                aria-controls="settings-panel"
+                aria-expanded="false"
+                class="app-button"
+                id="settings-toggle"
+                type="button"
+              >
+                Настройки
+              </button>
+            </div>
+          </div>
+          <div class="feedback" hidden id="toolbar-feedback"></div>
+        </div>
+        <section aria-label="Управление списками" class="surface flow" hidden id="manage-panel">
+          <form class="flow" id="create-plan">
+            <label class="field-input"
+              >Название нового списка
+              <input class="field-input__control" maxlength="100" name="title" required>
+            </label>
+            <button class="app-button app-button--primary" type="submit">Создать список</button>
+          </form>
+          <div id="plan-tools"></div>
+          <div class="feedback" hidden id="manage-feedback"></div>
+        </section>
+        <section aria-label="Кадр эфира" class="surface flow" hidden id="preview-panel">
+          <p class="hint" id="stats"></p>
+          <div class="preview" id="preview"></div>
+          <div class="actions" hidden id="paging">
+            <button aria-label="Назад" class="app-button square" id="prev" type="button">←</button>
+            <span id="page"></span>
+            <button aria-label="Вперёд" class="app-button square" id="next" type="button">→</button>
+          </div>
+        </section>
+        <section aria-label="Оформление и страницы" class="surface flow" hidden id="settings-panel">
+          <div id="settings"></div>
+          <p class="hint">
+            Сводка считает только разрешённые к показу пункты с отметкой «Отмечать выполнение».
+            Скрытие выполненных строк не меняет подсчёт.
+          </p>
+          <div class="feedback" hidden id="settings-feedback"></div>
+        </section>
+        <div id="plan-editor"></div>
+        <div class="surface flow" hidden id="no-plans">
+          <p class="hint">Списков пока нет.</p>
+          <button class="app-button" id="first-plan" type="button">Новый список</button>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

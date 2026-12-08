@@ -17,7 +17,7 @@ OBS, Streamer.bot и Stream Deck устанавливаются отдельно
    Get-FileHash -Algorithm SHA256 '.\maseaaao-42.zip'
    ```
 
-   Отдельные архивы: `maseaaao-stream-info-N.zip`, `maseaaao-tuna-widget-N.zip`,
+   Отдельные архивы: `maseaaao-stream-info-N.zip`, `maseaaao-stream-plan-N.zip`, `maseaaao-tuna-widget-N.zip`,
    `maseaaao-obs-widgets-N.zip`, `maseaaao-artwork-N.zip`,
    `maseaaao-windows-integrations-N.zip` и `maseaaao-website-N.zip`.
 
@@ -31,14 +31,15 @@ OBS, Streamer.bot и Stream Deck устанавливаются отдельно
 
 Пути относительно распакованного комплекта:
 
-| Продукт              | Что подключить                                                                             |
-| -------------------- | ------------------------------------------------------------------------------------------ |
-| Stream Info          | `stream-info/change-info-streamer-bot.ru.html` — док; остальные файлы папки — HTTP-маппинг |
-| Tuna                 | `tuna-widget/obs-tuna-widget.html` — браузерный источник                                   |
-| OBS widgets          | `obs-widgets/social-strip/`; HTML/CSS/JS провайдеров устанавливаются в их интерфейсах      |
-| Artwork              | Изображения в `artwork/`                                                                   |
-| Windows integrations | `windows-integrations/README.md`, C# и звуки в `actions/`                                  |
-| Website              | `website/` — статические файлы; распаковка не публикует сайт                               |
+| Продукт              | Что подключить                                                                                     |
+| -------------------- | -------------------------------------------------------------------------------------------------- |
+| Stream Info          | `stream-info/change-info-streamer-bot.ru.html` — док; остальные файлы папки — HTTP-маппинг         |
+| План эфира           | `stream-plan/stream-plan.exe` — локальный шлюз, подключение OBS/телефона в `stream-plan/README.md` |
+| Tuna                 | `tuna-widget/obs-tuna-widget.html` — браузерный источник                                           |
+| OBS widgets          | `obs-widgets/social-strip/`; HTML/CSS/JS провайдеров устанавливаются в их интерфейсах              |
+| Artwork              | Изображения в `artwork/`                                                                           |
+| Windows integrations | `windows-integrations/README.md`, C# и звуки в `actions/`                                          |
+| Website              | `website/` — статические файлы; распаковка не публикует сайт                                       |
 
 Stream Info API импортируется отдельно из `stream-info/streamerbot-import.txt`.
 Остальной C# обновляйте в существующих Actions с сохранением ID и компиляцией

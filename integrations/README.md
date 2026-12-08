@@ -7,6 +7,7 @@
 - `streamerbot/chat-sound/`: звук чата и `notif.mp3`.
 - `streamerbot/stream-deck/`: действия для кнопок Stream Deck.
 - `streamerbot/vod/`: жизненный цикл YouTube-записи и ссылка на удаление.
+- [План эфира](../apps/stream-plan/README.md): отдельный Action API, ручной импорт и обёртка для Stream Deck.
 
 C# исполняется внутри Actions Streamer.bot. Изменение исходника не обновляет
 установленный Action. [Подключение и проверка](../docs/local-installation.md).
